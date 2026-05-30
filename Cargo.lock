@@ -38,7 +38,7 @@ version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
 dependencies = [
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -49,7 +49,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
 dependencies = [
  "anstyle",
  "once_cell_polyfill",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -668,7 +668,7 @@ dependencies = [
 [[package]]
 name = "quinn"
 version = "0.12.0"
-source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#6ffbc872e4b0947fa2a1c6cb9ce43c4f64cc9f22"
+source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#9e28d790d7eab6126028c1013e6fa4df3c42cd3e"
 dependencies = [
  "bytes",
  "cfg_aliases",
@@ -711,7 +711,7 @@ dependencies = [
 [[package]]
 name = "quinn-proto"
 version = "0.12.0"
-source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#6ffbc872e4b0947fa2a1c6cb9ce43c4f64cc9f22"
+source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#9e28d790d7eab6126028c1013e6fa4df3c42cd3e"
 dependencies = [
  "aws-lc-rs",
  "bytes",
@@ -747,13 +747,13 @@ dependencies = [
 [[package]]
 name = "quinn-udp"
 version = "0.6.1"
-source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#6ffbc872e4b0947fa2a1c6cb9ce43c4f64cc9f22"
+source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#9e28d790d7eab6126028c1013e6fa4df3c42cd3e"
 dependencies = [
  "cfg_aliases",
  "libc",
  "socket2",
  "tracing",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -886,7 +886,7 @@ dependencies = [
 [[package]]
 name = "rustls"
 version = "0.24.0-dev.0"
-source = "git+https://github.com/iadev09/rustls.git?branch=quic-acceptor#2da9606b9a2e30f2752a538664e41751bdf2007f"
+source = "git+https://github.com/iadev09/rustls.git?branch=quic-acceptor#67e8e1d472b3b9be16fb5243490ee72687f52b90"
 dependencies = [
  "once_cell",
  "rustls-pki-types",
@@ -898,7 +898,7 @@ dependencies = [
 [[package]]
 name = "rustls-aws-lc-rs"
 version = "0.1.0-dev.0"
-source = "git+https://github.com/iadev09/rustls.git?branch=quic-acceptor#2da9606b9a2e30f2752a538664e41751bdf2007f"
+source = "git+https://github.com/iadev09/rustls.git?branch=quic-acceptor#67e8e1d472b3b9be16fb5243490ee72687f52b90"
 dependencies = [
  "aws-lc-rs",
  "rustls 0.24.0-dev.0",
@@ -947,7 +947,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1079,7 +1079,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "52d1cfed4120b4d927bf7c0f86d2087a4a7d6027c906d9f9d525a80573b9be51"
 dependencies = [
  "libc",
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1360,7 +1360,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
