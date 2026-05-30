@@ -1,0 +1,16 @@
+[package]
+name = "quinn012-rustls024"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+bench-common = { path = "../bench-common" }
+clap = { workspace = true }
+quinn = { version = "0.12.0", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs"] }
+rcgen = { workspace = true }
+rustls = { version = "0.24.0-dev.0", default-features = false, features = ["webpki"] }
+rustls-aws-lc-rs = { version = "0.1.0-dev.0", default-features = false, features = ["aws-lc-sys", "std"] }
+tokio = { workspace = true }

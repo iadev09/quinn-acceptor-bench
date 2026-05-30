@@ -1,0 +1,25 @@
+[workspace]
+members = [
+    "crates/bench-common",
+    "crates/quinn011-rustls023",
+    "crates/quinn012-rustls024",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+rcgen = "0.14"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+
+[patch.crates-io]
+quinn = { git = "https://github.com/iadev09/quinn.git", branch = "server-config-acceptor" }
+quinn-proto = { git = "https://github.com/iadev09/quinn.git", branch = "server-config-acceptor" }
+quinn-udp = { git = "https://github.com/iadev09/quinn.git", branch = "server-config-acceptor" }
+rustls = { git = "https://github.com/iadev09/rustls.git", branch = "quic-acceptor" }
+rustls-aws-lc-rs = { git = "https://github.com/iadev09/rustls.git", branch = "quic-acceptor" }
