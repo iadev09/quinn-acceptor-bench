@@ -1,7 +1,6 @@
 [workspace]
 members = [
     "crates/bench-common",
-    "crates/quinn011-rustls023",
     "crates/quinn012-rustls024",
 ]
 resolver = "2"
@@ -21,5 +20,6 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"
 quinn = { git = "https://github.com/iadev09/quinn.git", branch = "server-config-acceptor" }
 quinn-proto = { git = "https://github.com/iadev09/quinn.git", branch = "server-config-acceptor" }
 quinn-udp = { git = "https://github.com/iadev09/quinn.git", branch = "server-config-acceptor" }
-rustls = { git = "https://github.com/iadev09/rustls.git", branch = "quic-acceptor" }
-rustls-aws-lc-rs = { git = "https://github.com/iadev09/rustls.git", branch = "quic-acceptor" }
+rustls = { git = "https://github.com/rustls/rustls.git", branch = "main" }
+rustls-aws-lc-rs = { git = "https://github.com/rustls/rustls.git", branch = "main" }
+rustls-ring = { git = "https://github.com/rustls/rustls.git", branch = "main" }

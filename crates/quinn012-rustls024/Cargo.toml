@@ -9,8 +9,9 @@ license.workspace = true
 anyhow = { workspace = true }
 bench-common = { path = "../bench-common" }
 clap = { workspace = true }
-quinn = { version = "0.12.0", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs"] }
+quinn = { version = "0.12.0", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs", "rustls-ring"] }
 rcgen = { workspace = true }
 rustls = { version = "0.24.0-dev.0", default-features = false, features = ["webpki"] }
 rustls-aws-lc-rs = { version = "0.1.0-dev.0", default-features = false, features = ["aws-lc-sys", "std"] }
+rustls-ring = { version = "0.1.0-dev.0", default-features = false, features = ["std"] }
 tokio = { workspace = true }

@@ -1,5 +1,5 @@
 use std::{
-    borrow::Cow,
+    convert::Infallible,
     net::{IpAddr, Ipv4Addr, SocketAddr},
     sync::Arc,
     time::{Duration, Instant},
@@ -7,17 +7,17 @@ use std::{
 
 use anyhow::{Context, Result};
 use bench_common::{Mode, Summary};
-use clap::Parser;
+use clap::{Parser, ValueEnum};
+use quinn::ServerConfigSelector;
 use quinn::crypto::rustls::{QuicClientConfig, QuicServerConfig};
 use rustls::{
     RootCertStore,
-    crypto::{CryptoProvider, Identity, kx::SupportedKxGroup},
+    crypto::{CryptoProvider, Identity},
     pki_types::{CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer},
 };
 use tokio::sync::{Semaphore, mpsc};
 
 const ALPN: &[u8] = b"quinn-acceptor-bench";
-static X25519_ONLY: &[&dyn SupportedKxGroup] = &[rustls_aws_lc_rs::kx_group::X25519];
 
 #[derive(Debug, Parser)]
 struct Opt {
@@ -48,8 +48,23 @@ struct Opt {
     #[arg(long)]
     fresh_client: bool,
 
-    #[arg(long)]
-    x25519_only: bool,
+    #[arg(long, value_enum, default_value_t = ProviderChoice::AwsLc)]
+    provider: ProviderChoice,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, ValueEnum)]
+enum ProviderChoice {
+    AwsLc,
+    Ring,
+}
+
+impl ProviderChoice {
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::AwsLc => "aws-lc",
+            Self::Ring => "ring",
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -72,7 +87,7 @@ async fn main() -> Result<()> {
     let cert = rcgen::generate_simple_self_signed(vec!["localhost".into()])?;
     let key = PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(cert.signing_key.serialize_der()));
     let cert = CertificateDer::from(cert.cert);
-    let provider = provider(opt.x25519_only);
+    let provider = provider(opt.provider);
 
     let default_server_config = server_config(cert.clone(), key.clone_key(), provider.clone())?;
     let selected_server_config = Arc::new(server_config(
@@ -134,11 +149,11 @@ async fn main() -> Result<()> {
     )
     .await?;
     let summary = Summary::from_durations(&timings);
-    let label = if opt.x25519_only {
-        format!("quinn012-rustls024/{}/x25519-only", opt.mode.as_str())
-    } else {
-        format!("quinn012-rustls024/{}", opt.mode.as_str())
-    };
+    let label = format!(
+        "quinn012-rustls024/{}/{}",
+        opt.provider.as_str(),
+        opt.mode.as_str()
+    );
     if opt.csv {
         summary.print_csv(&label);
     } else {
@@ -171,18 +186,16 @@ async fn run_server(
     trace_phases: bool,
     phase_tx: Option<mpsc::UnboundedSender<ServerPhase>>,
 ) {
+    let selector = Arc::new(SelectedConfig {
+        config: selected_server_config,
+    });
+
     while let Some(incoming) = endpoint.accept().await {
-        let selected_server_config = selected_server_config.clone();
+        let selector = selector.clone();
         let phase_tx = phase_tx.clone();
         tokio::spawn(async move {
-            if let Ok(connection) = accept_one(
-                incoming,
-                mode,
-                selected_server_config,
-                trace_phases,
-                phase_tx,
-            )
-            .await
+            if let Ok(connection) =
+                accept_one(incoming, mode, selector, trace_phases, phase_tx).await
             {
                 connection.close(0u32.into(), b"done");
             }
@@ -193,7 +206,7 @@ async fn run_server(
 async fn accept_one(
     incoming: quinn::Incoming,
     mode: Mode,
-    selected_server_config: Arc<quinn::ServerConfig>,
+    selector: Arc<SelectedConfig>,
     trace_phases: bool,
     phase_tx: Option<mpsc::UnboundedSender<ServerPhase>>,
 ) -> Result<quinn::Connection> {
@@ -251,32 +264,19 @@ async fn accept_one(
         }
         Mode::AcceptorSelected => {
             let start = Instant::now();
-            let accepted = incoming.acceptor()?.await?;
-            let client_hello_done = Instant::now();
-            let hello = accepted.client_hello();
-            anyhow::ensure!(
-                hello.server_name().map(|name| name.as_ref()) == Some("localhost"),
-                "unexpected SNI"
-            );
-            let connecting = accepted.accept_with(selected_server_config)?;
-            let continued = Instant::now();
+            let connecting = incoming.accept_with_selector(selector.as_ref()).await?;
             let connection = connecting.await?;
             let done = Instant::now();
             let phase = ServerPhase {
                 handshake_total: done - start,
-                acceptor: Some(client_hello_done - start),
-                continue_setup: Some(continued - client_hello_done),
-                continue_handshake: Some(done - continued),
+                acceptor: None,
+                continue_setup: None,
+                continue_handshake: None,
             };
             if trace_phases {
                 let total_us = phase.handshake_total.as_micros();
                 eprintln!(
-                    "server acceptor_us={} continue_setup_us={} continue_handshake_us={} server_handshake_total_us={} server_total_us={}",
-                    phase.acceptor.unwrap().as_micros(),
-                    phase.continue_setup.unwrap().as_micros(),
-                    phase.continue_handshake.unwrap().as_micros(),
-                    total_us,
-                    total_us
+                    "server selector_handshake_total_us={total_us} server_total_us={total_us}"
                 );
             }
             if let Some(phase_tx) = phase_tx {
@@ -284,6 +284,24 @@ async fn accept_one(
             }
             Ok(connection)
         }
+    }
+}
+
+struct SelectedConfig {
+    config: Arc<quinn::ServerConfig>,
+}
+
+impl ServerConfigSelector for SelectedConfig {
+    type Error = Infallible;
+
+    async fn select_server_config<'a>(
+        &'a self,
+        client_hello: rustls::server::ClientHello<'a>,
+    ) -> Result<Option<Arc<quinn::ServerConfig>>, Self::Error> {
+        let selected = client_hello
+            .server_name()
+            .is_some_and(|name| name.as_ref() == "localhost");
+        Ok(selected.then(|| self.config.clone()))
     }
 }
 
@@ -317,7 +335,7 @@ fn print_phase_csv(label: &str, mode: Mode, phases: &[ServerPhase]) {
         .collect::<Vec<_>>();
     Summary::from_durations(&totals).print_csv(&format!("{label}/server-handshake-total"));
 
-    if matches!(mode, Mode::AcceptorDefault | Mode::AcceptorSelected) {
+    if matches!(mode, Mode::AcceptorDefault) {
         let acceptor = phases
             .iter()
             .filter_map(|phase| phase.acceptor)
@@ -430,10 +448,9 @@ fn client_config(
     )))
 }
 
-fn provider(x25519_only: bool) -> Arc<CryptoProvider> {
-    let mut provider = rustls_aws_lc_rs::DEFAULT_PROVIDER;
-    if x25519_only {
-        provider.kx_groups = Cow::Borrowed(X25519_ONLY);
+fn provider(provider: ProviderChoice) -> Arc<CryptoProvider> {
+    match provider {
+        ProviderChoice::AwsLc => Arc::new(rustls_aws_lc_rs::DEFAULT_PROVIDER),
+        ProviderChoice::Ring => Arc::new(rustls_ring::DEFAULT_PROVIDER),
     }
-    Arc::new(provider)
 }
