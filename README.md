@@ -10,7 +10,7 @@ The benchmark stays narrow:
 - no client authentication
 - one `localhost` certificate
 - session resumption and 0-RTT are disabled
-- Quinn uses the `server-config-acceptor` branch
+- Quinn uses quinn-rs/quinn#2671
 - rustls uses upstream `rustls/rustls` main
 
 ## Modes
@@ -54,10 +54,10 @@ Example local 1000-sample run for the staged ClientHello path:
 
 | provider | staged path | mean |
 | --- | --- | ---: |
-| `aws-lc` (PQ) | default `ServerConfig` (`acceptor-default`) | 377 us |
-| `aws-lc` (PQ) | selected `ServerConfig` (`acceptor-selected`) | 393 us |
-| `ring` | default `ServerConfig` (`acceptor-default`) | 290 us |
-| `ring` | selected `ServerConfig` (`acceptor-selected`) | 304 us |
+| `aws-lc` (PQ) | default `ServerConfig` (`acceptor-default`) | 371 us |
+| `aws-lc` (PQ) | selected `ServerConfig` (`acceptor-selected`) | 375 us |
+| `ring` | default `ServerConfig` (`acceptor-default`) | 278 us |
+| `ring` | selected `ServerConfig` (`acceptor-selected`) | 277 us |
 
 Both staged paths wait for ClientHello. In this run, selecting a `ServerConfig`
 through the helper stayed in the same range as continuing with the default

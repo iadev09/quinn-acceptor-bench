@@ -17,9 +17,9 @@ rcgen = "0.14"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
 
 [patch.crates-io]
-quinn = { git = "https://github.com/iadev09/quinn.git", branch = "server-config-acceptor" }
-quinn-proto = { git = "https://github.com/iadev09/quinn.git", branch = "server-config-acceptor" }
-quinn-udp = { git = "https://github.com/iadev09/quinn.git", branch = "server-config-acceptor" }
+quinn = { git = "https://github.com/quinn-rs/quinn.git", rev = "refs/pull/2671/head" }
+quinn-proto = { git = "https://github.com/quinn-rs/quinn.git", rev = "refs/pull/2671/head" }
+quinn-udp = { git = "https://github.com/quinn-rs/quinn.git", rev = "refs/pull/2671/head" }
 rustls = { git = "https://github.com/rustls/rustls.git", branch = "main" }
 rustls-aws-lc-rs = { git = "https://github.com/rustls/rustls.git", branch = "main" }
 rustls-ring = { git = "https://github.com/rustls/rustls.git", branch = "main" }

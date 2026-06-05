@@ -634,7 +634,7 @@ dependencies = [
 [[package]]
 name = "quinn"
 version = "0.12.0"
-source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#78f3fac24efff46c6356cd0570cd54c901b0a45f"
+source = "git+https://github.com/quinn-rs/quinn.git?rev=refs%2Fpull%2F2671%2Fhead#7dbd83922c45dbf03eb05847450f062e9e79ca2c"
 dependencies = [
  "bytes",
  "cfg_aliases",
@@ -655,7 +655,7 @@ dependencies = [
 [[package]]
 name = "quinn-proto"
 version = "0.12.0"
-source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#78f3fac24efff46c6356cd0570cd54c901b0a45f"
+source = "git+https://github.com/quinn-rs/quinn.git?rev=refs%2Fpull%2F2671%2Fhead#7dbd83922c45dbf03eb05847450f062e9e79ca2c"
 dependencies = [
  "aws-lc-rs",
  "bytes",
@@ -679,7 +679,7 @@ dependencies = [
 [[package]]
 name = "quinn-udp"
 version = "0.6.1"
-source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#78f3fac24efff46c6356cd0570cd54c901b0a45f"
+source = "git+https://github.com/quinn-rs/quinn.git?rev=refs%2Fpull%2F2671%2Fhead#7dbd83922c45dbf03eb05847450f062e9e79ca2c"
 dependencies = [
  "cfg_aliases",
  "libc",
@@ -796,7 +796,7 @@ dependencies = [
 [[package]]
 name = "rustls"
 version = "0.24.0-dev.0"
-source = "git+https://github.com/rustls/rustls.git?branch=main#d61b9270adc750375e8fee0cf71c0837c499beac"
+source = "git+https://github.com/rustls/rustls.git?branch=main#97f4f106922facf64a555209411b7045cc9c3a49"
 dependencies = [
  "once_cell",
  "rustls-pki-types",
@@ -808,7 +808,7 @@ dependencies = [
 [[package]]
 name = "rustls-aws-lc-rs"
 version = "0.1.0-dev.0"
-source = "git+https://github.com/rustls/rustls.git?branch=main#d61b9270adc750375e8fee0cf71c0837c499beac"
+source = "git+https://github.com/rustls/rustls.git?branch=main#97f4f106922facf64a555209411b7045cc9c3a49"
 dependencies = [
  "aws-lc-rs",
  "rustls",
@@ -830,7 +830,7 @@ dependencies = [
 [[package]]
 name = "rustls-ring"
 version = "0.1.0-dev.0"
-source = "git+https://github.com/rustls/rustls.git?branch=main#d61b9270adc750375e8fee0cf71c0837c499beac"
+source = "git+https://github.com/rustls/rustls.git?branch=main#97f4f106922facf64a555209411b7045cc9c3a49"
 dependencies = [
  "ring",
  "rustls",
