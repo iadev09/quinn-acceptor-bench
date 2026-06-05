@@ -50,14 +50,14 @@ The useful comparison is `acceptor-selected` minus `acceptor-default`: both use
 the staged ClientHello path, but only the selected path runs the selector helper
 and continues with the selected config.
 
-Local 100-sample smoke run for the staged ClientHello path:
+Example local 1000-sample run for the staged ClientHello path:
 
 | provider | staged path | mean |
 | --- | --- | ---: |
-| `aws-lc` (PQ) | default `ServerConfig` (`acceptor-default`) | 534 us |
-| `aws-lc` (PQ) | selected `ServerConfig` (`acceptor-selected`) | 518 us |
-| `ring` | default `ServerConfig` (`acceptor-default`) | 339 us |
-| `ring` | selected `ServerConfig` (`acceptor-selected`) | 350 us |
+| `aws-lc` (PQ) | default `ServerConfig` (`acceptor-default`) | 377 us |
+| `aws-lc` (PQ) | selected `ServerConfig` (`acceptor-selected`) | 393 us |
+| `ring` | default `ServerConfig` (`acceptor-default`) | 290 us |
+| `ring` | selected `ServerConfig` (`acceptor-selected`) | 304 us |
 
 Both staged paths wait for ClientHello. In this run, selecting a `ServerConfig`
 through the helper stayed in the same range as continuing with the default
@@ -96,7 +96,7 @@ cargo run -p quinn012-rustls024 --release -- \
   --concurrency 1
 ```
 
-For a small local matrix:
+For the same local matrix in CSV form:
 
 ```bash
 bash scripts/run-smoke.sh
