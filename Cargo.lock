@@ -634,7 +634,7 @@ dependencies = [
 [[package]]
 name = "quinn"
 version = "0.12.0"
-source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#8c7579dc781b78f7f6fc36e66d04f0ec272d4df1"
+source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#9d526c388d8bfc984e52a06b413d17b1ab1e9ff6"
 dependencies = [
  "bytes",
  "cfg_aliases",
@@ -655,7 +655,7 @@ dependencies = [
 [[package]]
 name = "quinn-proto"
 version = "0.12.0"
-source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#8c7579dc781b78f7f6fc36e66d04f0ec272d4df1"
+source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#9d526c388d8bfc984e52a06b413d17b1ab1e9ff6"
 dependencies = [
  "aws-lc-rs",
  "bytes",
@@ -679,7 +679,7 @@ dependencies = [
 [[package]]
 name = "quinn-udp"
 version = "0.6.1"
-source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#8c7579dc781b78f7f6fc36e66d04f0ec272d4df1"
+source = "git+https://github.com/iadev09/quinn.git?branch=server-config-acceptor#9d526c388d8bfc984e52a06b413d17b1ab1e9ff6"
 dependencies = [
  "cfg_aliases",
  "libc",
